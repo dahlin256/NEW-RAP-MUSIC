@@ -1,0 +1,712 @@
+*<html>
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title> NEW RAP MUSIC | Ugandan Rappers</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f6c453;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f6c453;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 70px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.45)),
+        radial-gradient(circle at 80% 30%, #5b1b08, #080808 55%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .small-title {
+      color: #f6c453;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(60px, 10vw, 130px);
+      line-height: 0.9;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: -5px;
+    }
+
+    .hero h1 span {
+      color: #f6c453;
+    }
+
+    .hero p {
+      margin-top: 25px;
+      max-width: 600px;
+      font-size: 19px;
+      color: #d4d4d4;
+    }
+
+    .buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .primary {
+      background: #f6c453;
+      color: #111;
+    }
+
+    .primary:hover {
+      transform: translateY(-4px);
+      background: #fff;
+    }
+
+    .secondary {
+      border: 1px solid #f6c453;
+      color: #f6c453;
+    }
+
+    .secondary:hover {
+      background: #f6c453;
+      color: #111;
+    }
+
+    /* SECTION */
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .section-title span {
+      color: #f6c453;
+    }
+
+    .section-intro {
+      color: #aaa;
+      max-width: 700px;
+      margin-bottom: 45px;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      background: #0d0d0d;
+    }
+
+    .about-image {
+      height: 500px;
+      border-radius: 25px;
+      background:
+        linear-gradient(135deg, rgba(246,196,83,.25), rgba(80,10,5,.7)),
+        url("artist.jpg") center/cover;
+      box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    }
+
+    .about-text p {
+      color: #bbb;
+      margin-bottom: 20px;
+      font-size: 17px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .stat h3 {
+      color: #f6c453;
+      font-size: 35px;
+    }
+
+    .stat p {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* MUSIC */
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .song {
+      background: #121212;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: 0.3s;
+    }
+
+    .song:hover {
+      transform: translateY(-8px);
+      border-color: #f6c453;
+    }
+
+    .cover {
+      height: 250px;
+      background: linear-gradient(135deg, #5c1607, #f6c453);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      font-weight: 900;
+    }
+
+    .song-info {
+      padding: 20px;
+    }
+
+    .song-info h3 {
+      margin-bottom: 5px;
+    }
+
+    .song-info p {
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    .listen {
+      color: #f6c453;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* VIDEOS */
+    .videos {
+      background: #0d0d0d;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .video {
+      height: 220px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #241006, #111);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #252525;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .video:hover {
+      transform: scale(1.02);
+      border-color: #f6c453;
+    }
+
+    .play {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: #f6c453;
+      color: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 25px;
+    }
+
+    /* SOCIAL */
+    .social {
+      text-align: center;
+      background: linear-gradient(135deg, #180904, #090909);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      padding: 13px 25px;
+      border: 1px solid #333;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      background: #f6c453;
+      color: #111;
+      border-color: #f6c453;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+      padding: 45px;
+      border-radius: 25px;
+      background: #121212;
+      border: 1px solid #272727;
+    }
+
+    .contact-box h2 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #050505;
+      color: #777;
+      border-top: 1px solid #171717;
+    }
+
+    footer strong {
+      color: #f6c453;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding: 130px 6% 70px;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        height: 400px;
+      }
+
+      .stats {
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">KING SNYPER & RASTA KING</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#contact">Booking</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="small-title">
+        Ugandan Rappers • Artists • Performers
+      </div>
+
+      <h1>
+        KING<br>
+        <span>SNYPER</span> &
+      </h1><h1>
+        RASTA<br>
+        <span>KING</span>
+      </h1>
+
+      <p>
+        Welcome to the official world of King Snyper & Rasta King —
+        two upcoming Ugandan rappers bringing powerful lyrics,
+        unique sound and unstoppable energy to the African music scene.
+      </p>
+
+      <div class="buttons">
+        <a href="#music" class="btn primary">
+          🎵 Listen to Music
+        </a>
+
+        <a href="#contact" class="btn secondary">
+          Book King Snyper & Rasta King
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="about-image">
+      <image src="ChatGPT Image Sep 25, 2026, 07_34_57 PM.png" alt="King Snyper" style="width:100%;height:100%;object-fit:cover;border-radius:35px;">
+    </div>
+ <div class="about-image">
+      <image src="Vibrant Trio in a Modern Studio.png" alt="King Snyper" style="width:100%;height:100%;object-fit:cover;border-radius:35px;">
+    </div>
+
+    <div class="about-text">
+
+      <div class="small-title">ABOUT THE ARTIST</div>
+
+      <h2 class="section-title">
+        Meet <span>King Snyper & Rasta King</span>
+      </h2>
+
+      <p>
+        King Snyper & Rasta King are upcoming Ugandan rappers based in Uganda,
+        passionate about music, storytelling and creating a sound
+        that connects with a new generation.
+      </p>
+
+      <p>
+        With many songs and a growing fanbase, King Snyper & Rasta King are
+        focused on taking Ugandan hip-hop to bigger stages while
+        representing the culture, energy and creativity of Uganda.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h3>25+</h3>
+          <p>Original Songs</p>
+        </div>
+
+        <div class="stat">
+          <h3>UG</h3>
+          <p>Based in Uganda</p>
+        </div>
+
+        <div class="stat">
+          <h3>∞</h3>
+          <p>Big Dreams</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MUSIC -->
+  <section id="music">
+
+    <div class="small-title">LATEST RELEASES</div>
+
+    <h2 class="section-title">
+      New rap <span>Music</span>
+    </h2>
+
+    <p class="section-intro">
+      Discover King Snyper & Rasta King's latest releases, singles and projects.
+      Replace the sample songs below with the artist's real songs.
+    </p>
+
+    <div class="music-grid">
+
+      <div class="song">
+        <div class="cover">
+           <image src="PHOTO-2026-11-25-14-35-24.jpg" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Am very Dangerous</h3>
+          <p>Single • 2026</p>
+          <audio controls>
+            <source src="King Snyper - Dangerous_085907.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+      <div class="song">
+        <div class="cover">
+          <image src="ChatGPT Image Sep 25, 2026, 07_34_57 PM.png" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Tibingana</h3>
+          <p>Single • 2026</p>
+          <audio controls>
+            <source src="Tibingana_Rasta King Omunyakyaro ft King Snipper_090057.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+      <div class="song">
+        <div class="cover">
+          <image src="Vibrant Trio in a Modern Studio.png" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Ebirungo</h3>
+          <p>Single • 2026</p>
+           <audio controls>
+            <source src="King Sniper FT Rasta King ft Emmy de youth_ EBIRUNGO-1_085813.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+      <div class="song">
+        <div class="cover">
+          <image src="Vibrant Trio in a Modern Studio.png" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Nokyireba</h3>
+          <p>Single • 2026</p>
+          <audio controls>
+            <source src="Nokyireba Ota by King Snyper ft Rasta King_085944.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+<div class="song">
+        <div class="cover">
+          <image src="Vibrant Trio in a Modern Studio.png" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Omugisha Gwangye</h3>
+          <p>Single • 2026</p>
+          <audio controls>
+            <source src="Omugisha Gwangye -King Snyper Ft Rasta King-1_090017.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+<div class="song">
+        <div class="cover">
+          <image src="Vibrant Trio in a Modern Studio.png" alt="King Snyper" style="width:120%;height:120%;object-fit:cover;border-radius:35px;"></image>
+        </div>
+        <div class="song-info">
+          <h3>Tubale_Bebe Vennsio</h3>
+          <p>Single • 2026</p>
+          <audio controls>
+            <source src="60ee652c-d99a-4ef7-9cd0-d2e7bf2bffb2.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- VIDEOS -->
+  <section class="videos" id="videos">
+
+    <div class="small-title">WATCH</div>
+
+    <h2 class="section-title">
+      Music <span>Videos</span>
+    </h2>
+
+    <p class="section-intro">
+      Watch King Sniper's latest music videos, performances and
+      exclusive content.
+    </p>
+
+    <div class="video-grid">
+
+      <div class="video">
+        <div class="play">▶</div>
+      </div>
+
+      <div class="video">
+        <div class="play">▶</div>
+      </div>
+
+      <div class="video">
+        <div class="play">▶</div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SOCIAL MEDIA -->
+  <section class="social">
+
+    <div class="small-title">FOLLOW THE JOURNEY</div>
+
+    <h2 class="section-title">
+      Connect With <span>New rap music</span>
+    </h2>
+
+    <p class="section-intro" style="margin-left:auto;margin-right:auto;">
+      Follow New rap music on social media and stay updated with
+      new music, shows and upcoming projects.
+    </p>
+
+    <div class="social-links">
+
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+      <a href="#">Facebook</a>
+      <a href="#">X</a>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT / BOOKING -->
+  <section class="contact" id="contact">
+
+    <div class="contact-box">
+
+      <div class="small-title">BOOKINGS & BUSINESS</div>
+
+      <h2>
+        Work With <span style="color:#f6c453;">
+          New rap music
+        </span>
+      </h2>
+
+      <p>
+        For bookings, collaborations, performances,
+        interviews and business inquiries, get in touch.
+      </p>
+
+      <a href="mailto:dahlinchrist@gmail.com">dahlinchrist@gmail.com</a></a></p>
+      Contact Management
+         <p> Phone: +256 7420 68662</p>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    © 2026 <strong>KING SNYPER & RASTA KING</strong>.
+    All Rights Reserved.
+
+    <br>
+
+    Uganda 🇺🇬 • Africa 🌍 • The World 🌎
+
+  </footer>
+
+</body>
+</html> 
+</html>
